@@ -1,0 +1,36 @@
+{
+  "eos_id": "eos2401",
+  "slug": "ring-seeded-growth",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "pointers_only",
+  "caveat": "The weights are from October 2023, so they were trained on the first version of the SAFE dataset. The dataset page now shows a second version, released later; the link goes to the first one.",
+  "licence_note": "The first version of the dataset page says CC BY 4.0, but ZINC20 restricts redistribution of large parts. NOASSERTION is kept from the October record.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "safe-dataset-v1",
+      "status": "pointer",
+      "dataset_role": "generative-training",
+      "dataset": "SAFE dataset, first version (molecules from ZINC20 and UniChem as SAFE strings)",
+      "n_compounds": 945455307,
+      "label_type": "none",
+      "reason_code": "too_large",
+      "reason": "945 million training strings, 46 GB with the validation and test parts.",
+      "dataset_url": "https://huggingface.co/datasets/datamol-io/safe-gpt/tree/b83175cd7394",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "database-terms",
+      "evidence": "Paper (arXiv 2310.10773): 1.1 billion strings. The dataset card at b83175cd7394 gives 945,455,307 training, 118,451,032 validation and 118,890,444 test rows. mol_gen.py loads SAFEDesign.load_default from checkpoints/safe-gpt; the weights have the same size as the authors' file (349,389,357 bytes).",
+      "confidence": "high",
+      "note": "The dataset authors say the first version has some invalid SAFE strings."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
